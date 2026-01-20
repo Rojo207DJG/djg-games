@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DJG Games</title>
+  <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);color:#fff}
+    header{padding:20px;text-align:center;background:rgba(0,0,0,.4)}
+    header h1{margin:10px 0 0;font-size:2.6rem}
+    header p{opacity:.85}
+    .logo{display:flex;align-items:center;justify-content:center;gap:12px}
+    .logo-badge{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#00c6ff,#7ee8fa);display:grid;place-items:center;color:#001;font-weight:900;box-shadow:0 10px 20px rgba(0,0,0,.35)}
+    nav{text-align:center;padding:10px;background:rgba(0,0,0,.3)}
+    nav button{margin:5px;padding:10px 15px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+    .ad{margin:20px;padding:20px;background:rgba(255,255,255,.15);text-align:center;border-radius:15px}
+    .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:30px}
+    .game-card{background:rgba(255,255,255,.1);border-radius:15px;padding:20px;box-shadow:0 10px 20px rgba(0,0,0,.3)}
+    canvas{background:#000;display:block;margin:10px auto;border-radius:10px}
+    footer{text-align:center;padding:15px;background:rgba(0,0,0,.4);font-size:.85rem}
+    a{color:#7ee8fa;text-decoration:none;font-weight:bold}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-badge">DJG</div>
+    <div>
+      <h1>DJG Games</h1>
+      <p>Juegos gratis, simples y adictivos</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button onclick="mostrar('snake')">🐍 Snake</button>
+  <button onclick="mostrar('memoria')">🧠 Memoria</button>
+  <button onclick="mostrar('clicker')">🖱️ Clicker</button>
+  <button onclick="mostrar('roblox')">🎮 Roblox</button>
+</nav>
+
+<div class="ad">💰 ESPACIO PARA PUBLICIDAD (Google AdSense aquí)</div>
+
+<section class="games">
+  <div class="game-card" id="snake">
+    <h2>🐍 Snake</h2>
+    <canvas id="snakeCanvas" width="250" height="250"></canvas>
+    <p>Usa las flechas del teclado</p>
+  </div>
+
+  <div class="game-card" id="memoria" style="display:none">
+    <h2>🧠 Memoria</h2>
+    <p>Recuerda la secuencia</p>
+    <button onclick="jugarMemoria()">Jugar</button>
+    <p id="memoriaTexto"></p>
+  </div>
+
+  <div class="game-card" id="clicker" style="display:none">
+    <h2>🖱️ Clicker DJG</h2>
+    <p>Haz clic y sube tu puntuación</p>
+    <h3 id="score">0</h3>
+    <button onclick="clickear()">CLICK</button>
+    <button onclick="resetear()">Reset</button>
+  </div>
+
+  <div class="game-card" id="roblox" style="display:none">
+    <h2>🎮 DJG en Roblox</h2>
+    <p>Creador: <strong>Javi207z</strong></p>
+    <p>Coloca aquí tu juego de Roblox (reemplaza el ID cuando publiques).</p>
+    <iframe width="100%" height="220" src="https://www.roblox.com/games/ID_DEL_JUEGO" allowfullscreen></iframe>
+    <p>Perfil: <a href="https://www.roblox.com/users/profile?username=Javi207z" target="_blank">Ver perfil</a></p>
+  </div>
+</section>
+
+<footer>© 2026 DJG Games • Roblox: Javi207z</footer>
+
+<script>
+  function mostrar(id){document.querySelectorAll('.game-card').forEach(c=>c.style.display='none');document.getElementById(id).style.display='block'}
+
+  /* SNAKE */
+  const canvas=document.getElementById('snakeCanvas');const ctx=canvas.getContext('2d');let snake=[{x:10,y:10}],food={x:5,y:5},dx=1,dy=0;
+  function loop(){const h={x:snake[0].x+dx,y:snake[0].y+dy};snake.unshift(h);if(h.x===food.x&&h.y===food.y){food={x:Math.floor(Math.random()*25),y:Math.floor(Math.random()*25)}}else{snake.pop()}ctx.clearRect(0,0,250,250);ctx.fillStyle='lime';snake.forEach(s=>ctx.fillRect(s.x*10,s.y*10,10,10));ctx.fillStyle='red';ctx.fillRect(food.x*10,food.y*10,10,10)}setInterval(loop,200);
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){dx=0;dy=-1}if(e.key==='ArrowDown'){dx=0;dy=1}if(e.key==='ArrowLeft'){dx=-1;dy=0}if(e.key==='ArrowRight'){dx=1;dy=0}});
+
+  /* MEMORIA */
+  function jugarMemoria(){const n=Math.floor(Math.random()*100);document.getElementById('memoriaTexto').innerText='Recuerda: '+n;setTimeout(()=>{const r=prompt('¿Cuál era el número?');alert(r==n?'¡Correcto!':'Fallaste 😅')},2000)}
+
+  /* CLICKER */
+  let puntos=0;function clickear(){puntos++;document.getElementById('score').innerText=puntos}function resetear(){puntos=0;document.getElementById('score').innerText=puntos}
+</script>
+</body>
+</html>
